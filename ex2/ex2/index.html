@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="butao" onclick="rodar()"style="z-index: 1;">Rodar</button>
+    
+    <button onclick="stop()"><div id="fundo" style="width: 100%;height: 100vh;position: absolute;top: 0;left: 0;z-index: -10;"><p id="pontos"></p></div></button>
+    <script>
+        fundo = document.getElementById("fundo");
+        botao = document.getElementById("butao");
+
+        player1 = 0;
+        player2 = 0;
+        player3 = 0;
+        playerTurn = 1;
+        parar = 0
+
+        function delay(seconds){
+            return new Promise((resolve) => {
+                setTimeout(resolve, seconds * 1000);
+            })
+        }
+        async function rodar() {
+            fundo.style.background = 'red';
+            timer = Math.floor(Math.random() * (10 - 5)+5);
+            botao.style.display = 'none';
+            await delay(timer)
+            fundo.style.background = 'green';
+        }
+    </script>
+</body>
+</html>

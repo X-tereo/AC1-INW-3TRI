@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retangulo Boludo</title>
+    <style>
+        body{
+            width: 100%;
+            height: 100vh;
+            background-color: bisque;
+        }
+        .farol{
+            width: 100px;
+            background: gray;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px auto;
+        }
+        .luz{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 15px auto;
+            opacity: 0.3;
+        }
+ 
+        .acesa{
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+   <div class="farol">
+    <div id="vermelho" class="luz" style="background: red;"></div>
+    <div id="amarelo" class="luz" style="background: yellow;"></div>
+    <div id="verde" class="luz" style="background: green;"></div>
+   </div>
+   <button onclick="mudarFarol()">Mudar</button>
+ 
+    <script>
+        v = document.getElementById("vermelho");
+        a = document.getElementById("amarelo");
+        v2 = document.getElementById("verde");
+        luz = 1;
+        function mudarFarol(){
+           if (luz == 1){
+            v.classList.add('acesa');
+            luz = 2;
+           }
+           else if (luz == 2){
+            a.classList.add('acesa');
+            v.classList.remove('acesa');
+            luz = 3;
+           }else if (luz == 3){
+            v2.classList.add('acesa');
+            a.classList.remove('acesa');
+            luz = 100000000000000000;
+           } else {
+            v2.classList.remove('acesa');
+            luz = 1;
+           }
+        }
+    </script>
+</body>
+</html>
